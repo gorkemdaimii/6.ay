@@ -209,6 +209,18 @@
       box-shadow: 0 18px 42px rgba(111, 78, 55, 0.22);
     }
 
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    button:disabled:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
     button.secondary {
       background: rgba(255, 255, 255, .7);
       color: var(--coffee);
@@ -250,7 +262,6 @@
       display: none !important;
     }
 
-    /* SpongeBob underwater scene */
     .sponge-scene {
       position: relative;
       overflow: hidden;
@@ -571,7 +582,6 @@
   <main class="app">
     <section class="shell">
 
-      <!-- Screen 1 -->
       <div class="screen active" id="screen-1">
         <div class="card">
           <div class="mini-label">6. Ay Protokolü</div>
@@ -589,7 +599,6 @@
         </div>
       </div>
 
-      <!-- Screen 2 -->
       <div class="screen" id="screen-2">
         <div class="card">
           <div class="mini-label">Sistem Taraması</div>
@@ -612,7 +621,6 @@
         </div>
       </div>
 
-      <!-- Screen 3 -->
       <div class="screen" id="screen-3">
         <div class="card sponge-scene">
           <div class="bubbles">
@@ -665,8 +673,8 @@
               </div>
 
               <div class="quote-nav">
-                <button type="button" onclick="nextQuote()">Bir tane daha söyle</button>
-                <button type="button" class="secondary" onclick="goTo(4)">Videoya geçelim</button>
+                <button type="button" id="next-quote-btn" onclick="nextQuote()">Bir tane daha söyle</button>
+                <button type="button" id="go-video-btn" class="secondary" onclick="goTo(4)" disabled>Videoya geçelim</button>
               </div>
 
               <div class="bubble-note">
@@ -677,7 +685,6 @@
         </div>
       </div>
 
-      <!-- Screen 4 -->
       <div class="screen" id="screen-4">
         <div class="card">
           <div class="mini-label">6 Ayın Küçük Filmi</div>
@@ -689,9 +696,8 @@
           </p>
 
           <div class="video-box">
-            <!-- Buradaki VIDEO_ID kısmını kendi YouTube video ID'n ile değiştir -->
             <iframe
-              src="https://youtu.be/rJ0mxKtitMU"
+              src="https://www.youtube.com/embed/rJ0mxKtitMU"
               title="6. Ay Videomuz"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen>
@@ -759,16 +765,33 @@
       "Seni düşünmek bazen... eski bir şarkının en sevdiğim kısmına denk gelmek gibi; hazırlıksız yakalanıyorum ama içim hemen sana dönüyor.",
       "Eğer bu 6 ay bir çizgi film bölümü olsaydı, adı kesin ‘Tatlı Tesadüfler ve Minik Aşk Halleri’ olurdu.",
       "Bazen romantiklik büyük şeyler yapmak değil, birinin sevdiği dünyayı hatırlayıp ona küçük bir evren kurmak oluyor.",
-      "Bu bölümün finalinde video var ama asıl mesele şu: bu videoya gelene kadar bile prenses şevval düşünüldü.",
+      "Bu bölümün finalinde video var ama asıl mesele şu: bu videoya gelene kadar bile prenses Şevval düşünüldü.",
       "Tamam şimdi final zamanı… çünkü sana hazırlanmış küçük filmin sırası geldi."
     ];
 
     let quoteIndex = 0;
+
     const quoteLine = document.getElementById('quote-line');
+    const nextQuoteBtn = document.getElementById('next-quote-btn');
+    const goVideoBtn = document.getElementById('go-video-btn');
 
     function nextQuote() {
-      quoteIndex = (quoteIndex + 1) % quotes.length;
-      quoteLine.textContent = quotes[quoteIndex];
+      if (quoteIndex < quotes.length - 1) {
+        quoteIndex++;
+        quoteLine.textContent = quotes[quoteIndex];
+      }
+
+      if (quoteIndex === quotes.length - 2) {
+        nextQuoteBtn.textContent = "Son notu aç";
+      }
+
+      if (quoteIndex === quotes.length - 1) {
+        nextQuoteBtn.textContent = "Tüm notlar açıldı 💙";
+        nextQuoteBtn.disabled = true;
+
+        goVideoBtn.disabled = false;
+        goVideoBtn.textContent = "Videoya geçelim";
+      }
     }
 
     function resetToStart() {
@@ -783,6 +806,12 @@
 
       quoteIndex = 0;
       quoteLine.textContent = quotes[0];
+
+      nextQuoteBtn.disabled = false;
+      nextQuoteBtn.textContent = "Bir tane daha söyle";
+
+      goVideoBtn.disabled = true;
+      goVideoBtn.textContent = "Videoya geçelim";
     }
   </script>
 </body>
